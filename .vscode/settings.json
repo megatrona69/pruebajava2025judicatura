@@ -1,0 +1,6 @@
+{ 
+    "java.configuration.updateBuildConfiguration": "automatic", 
+    "java.project.importOnFirstTimeStartup": "automatic", 
+    "spring-boot.ls.java.home": "C:\\\\Path\\\\To\\\\Java\\\\17", 
+    "java.jdt.ls.java.home": "C:\\\\Path\\\\To\\\\Java\\\\17" 
+} 

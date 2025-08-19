@@ -1,0 +1,46 @@
+version: '3.8' 
+ 
+services: 
+  client-service: 
+    build: ./client-service 
+    ports: ["8081:8080"] 
+    environment: 
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-client:3306/client_db 
+      - SPRING_RABBITMQ_HOST=rabbitmq 
+    depends_on: 
+      - mysql-client 
+      - rabbitmq 
+ 
+  account-service: 
+    build: ./account-service 
+    ports: ["8082:8080"] 
+    environment: 
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-account:3306/account_db 
+      - SPRING_RABBITMQ_HOST=rabbitmq 
+    depends_on: 
+      - mysql-account 
+      - rabbitmq 
+ 
+  mysql-client: 
+    image: mysql:8.0 
+    environment: 
+      - MYSQL_DATABASE=client_db 
+      - MYSQL_ROOT_PASSWORD=root 
+    ports: ["3306:3306"] 
+    volumes: ["./scripts:/docker-entrypoint-initdb.d"] 
+ 
+  mysql-account: 
+    image: mysql:8.0 
+    environment: 
+      - MYSQL_DATABASE=account_db 
+      - MYSQL_ROOT_PASSWORD=root 
+    ports: ["3307:3306"] 
+    volumes: ["./scripts:/docker-entrypoint-initdb.d"] 
+ 
+  rabbitmq: 
+    image: rabbitmq:3-management 
+    ports: ["5672:5672", "15672:15672"] 
+ 
+volumes: 
+  mysql-client-data: 
+  mysql-account-data: 
